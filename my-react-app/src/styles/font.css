@@ -1,11 +1,18 @@
-/* scripts/subset-font.py 가 만든 파일입니다. 직접 고치지 마세요. */
-/* b(전체 완성형 한글)를 먼저 선언하고, 지금 쓰는 글자만 담은 a 를 나중에 선언해 a 가 우선하게 합니다. */
+/* scripts/subset-font.py 와 scripts/font-patch.py 가 만든 파일입니다. 직접 고치지 마세요. */
+/* 선언 순서가 우선순위입니다. b(전체 완성형 한글) → c(a 에 없는 글자만, 없으면 생략) → a(쪼갤 때 쓰던 글자) 순이라 a, c, b 순으로 쓰입니다. */
 @font-face {
   font-family: 'NanumSquareNeo';
   src: url('../assets/fonts/NanumSquareNeo-b.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
   unicode-range: U+AC00-D7A3, U+2000-206F, U+2190-21FF, U+2200-22FF, U+2460-24FF, U+25A0-25FF, U+3000-303F, U+3130-318F, U+FF00-FFEF;
+}
+@font-face {
+  font-family: 'NanumSquareNeo';
+  src: url('../assets/fonts/NanumSquareNeo-c.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+B1, U+2460-2462, U+AC14, U+AC16, U+ACF1, U+AE50, U+AE5C-AE5D, U+AF2D, U+B0C8, U+B17C, U+B215, U+B269, U+B2A0, U+B304, U+B313, U+B3D5, U+B4E3, U+B531, U+B7B5, U+B86D, U+B9DD, U+BA87, U+BCBC, U+BD10, U+BE57, U+BE61, U+BE7C, U+BE90, U+BED7, U+BFB0, U+BFD0, U+C090, U+C12F, U+C14B, U+C19F, U+C309, U+C30D, U+C554, U+C597, U+C5CE, U+C5E3, U+C61B, U+C717, U+C8FD, U+C990, U+C9D3, U+CA0D, U+CA4D, U+CAD1, U+CB49, U+CFE0, U+D0B4, U+D290, U+D295, U+D489, U+D5E4, U+D6D1, U+D751, U+D765;
 }
 @font-face {
   font-family: 'NanumSquareNeo';

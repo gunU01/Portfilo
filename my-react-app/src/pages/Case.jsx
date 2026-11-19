@@ -43,7 +43,7 @@ export default function Case({ slug }) {
 
         {data.cover && (
           <div className="case__cover">
-            <CaseCover cover={data.cover} size="banner" />
+            <CaseCover cover={data.cover} size="banner" eager />
           </div>
         )}
 

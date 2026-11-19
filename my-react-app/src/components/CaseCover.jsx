@@ -2,12 +2,15 @@
 // 모든 값은 케이스 데이터에서 가져오며, 이 파일은 모양만 정합니다.
 import Arrow from './Arrow.jsx'
 
-function Screens({ cover, size }) {
+// 화면 맨 위에 보이는 표지(eager)는 바로, 높은 우선순위로 요청합니다. lazy 로 두면 브라우저가 배치를 마친 뒤에야 요청해 첫 그림이 늦습니다.
+const imgProps = (eager) => (eager ? { loading: 'eager', fetchPriority: 'high', decoding: 'async' } : { loading: 'lazy', decoding: 'async' })
+
+function Screens({ cover, size, eager }) {
   return (
     <div className={`cover cover--screens cover--${size}${cover.tone ? ` cover--${cover.tone}` : ''}`} aria-hidden={cover.decorative ? 'true' : undefined}>
       {cover.images.map((img, i) => (
         <figure className={`phone phone--${i + 1}`} key={img.src}>
-          <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+          <img src={img.src} alt={img.alt} {...imgProps(eager)} />
         </figure>
       ))}
     </div>
@@ -80,26 +83,26 @@ function Logo({ cover, size }) {
 }
 
 // 이미지 한 장을 표지 전체에 채웁니다(가로가 긴 배너에서는 얼굴이 보이는 높이로 맞춰 잘림).
-function Photo({ cover, size }) {
+function Photo({ cover, size, eager }) {
   return (
     <div className={`cover cover--image cover--${size}`}>
-      <img src={cover.src} alt={cover.alt} loading="lazy" decoding="async" />
+      <img src={cover.src} alt={cover.alt} {...imgProps(eager)} />
     </div>
   )
 }
 
 // 서비스 로고 이미지를 가운데에 둡니다(정사각형, 배경은 투명).
-function Mark({ cover, size }) {
+function Mark({ cover, size, eager }) {
   return (
     <div className={`cover cover--mark cover--${size}`}>
-      <img src={cover.src} alt={cover.alt} loading="lazy" decoding="async" />
+      <img src={cover.src} alt={cover.alt} {...imgProps(eager)} />
     </div>
   )
 }
 
 const COVERS = { screens: Screens, bars: Bars, shift: Shift, logo: Logo, image: Photo, mark: Mark }
 
-export default function CaseCover({ cover, size = 'card' }) {
+export default function CaseCover({ cover, size = 'card', eager = false }) {
   const Cover = COVERS[cover?.kind]
-  return Cover ? <Cover cover={cover} size={size} /> : null
+  return Cover ? <Cover cover={cover} size={size} eager={eager} /> : null
 }

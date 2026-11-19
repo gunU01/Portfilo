@@ -4,25 +4,10 @@ import scan from '../assets/eolma/scan.webp'
 import confirm from '../assets/eolma/confirm.webp'
 import list from '../assets/eolma/list.webp'
 import assistant from '../assets/eolma/assistant.webp'
-import mascot from '../assets/eolma/mascot.webp'
-import { caseMeta } from './case-meta.js'
+import { eolmaCard } from './eolma.card.js'
 
 export const eolma = {
-  ...caseMeta.eolma,
-  subtitle: '가장 쉽고 빠른 그룹 정산',
-  summary:
-    '영수증 한 장으로 정산 요청부터 입금 확인까지 이어지는 그룹 정산 앱입니다.',
-  group: 'TEAM',
-  tags: ['PM', 'FE', '팀장'],
-  period: '2026.05 – 12 (예정)',
-  status: '비공개 베타 완료(2026.10)',
-
-  // 표지는 파란 고양이 캐릭터 한 장입니다. 앱 화면은 본문의 화면 모음에 있습니다.
-  cover: {
-    kind: 'image',
-    src: mascot,
-    alt: '파란색 3D 고양이 캐릭터가 눈을 크게 뜬 모습',
-  },
+  ...eolmaCard,
 
   meta: [
     ['유형', '팀 프로젝트 (7인: FE 4명, BE 3명. 디자인, PM, AI 역할은 겸임)'],

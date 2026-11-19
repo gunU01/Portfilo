@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { cases } from '../data/cases.js'
+import { cards } from '../data/cards.js'
 import { posts } from '../data/blog.js'
 import ProjectCard from '../components/ProjectCard.jsx'
 import BlogList from '../components/BlogList.jsx'
@@ -12,14 +12,17 @@ const GROUPS = [
   ['ANALYSIS', '분석'],
 ]
 
+// 첫 화면에서 보이는 카드 수(데스크톱 2열의 첫 줄). 이 카드들의 표지는 바로 요청합니다.
+const FIRST_ROW = 2
+
 export default function Project() {
   const [group, setGroup] = useState('ALL')
   useReveal()
 
   // 필터에 없는 분류가 생겨도 탭이 비지 않게, 실제 있는 분류만 보여 줍니다.
-  const present = new Set(cases.map((c) => c.group))
+  const present = new Set(cards.map((c) => c.group))
   const tabs = GROUPS.filter(([key]) => key === 'ALL' || present.has(key))
-  const shown = cases.filter((c) => group === 'ALL' || c.group === group)
+  const shown = cards.filter((c) => group === 'ALL' || c.group === group)
 
   return (
     <section className="pj">
@@ -31,14 +34,14 @@ export default function Project() {
           {tabs.map(([key, label]) => (
             <button key={key} className="ink" type="button" aria-pressed={group === key} onClick={() => setGroup(key)}>
               {label}
-              <span className="tnum">{key === 'ALL' ? cases.length : cases.filter((c) => c.group === key).length}</span>
+              <span className="tnum">{key === 'ALL' ? cards.length : cards.filter((c) => c.group === key).length}</span>
             </button>
           ))}
         </div>
 
         <div className="pj__grid">
-          {shown.map((c) => (
-            <ProjectCard key={c.slug} c={c} />
+          {shown.map((c, i) => (
+            <ProjectCard key={c.slug} c={c} eager={i < FIRST_ROW} />
           ))}
         </div>
 

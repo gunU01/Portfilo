@@ -11,6 +11,7 @@
     "arch": "node harness/architecture.mjs",
     "prose": "node harness/prose.mjs",
     "e2e": "node harness/run.mjs",
+    "perf": "node harness/perf.mjs",
     "snap": "node harness/snap.mjs",
     "snap:diff": "node harness/compare.mjs",
     "og": "node harness/og.mjs",

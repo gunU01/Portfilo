@@ -1,4 +1,4 @@
-import { cases } from '../data/cases.js'
+import { cards } from '../data/cards.js'
 import Arrow from './Arrow.jsx'
 import { caseHref } from '../lib/routes.js'
 
@@ -17,7 +17,7 @@ function NavCard({ project, dir, order }) {
         <span className="cnav__k">
           {prev ? '이전 프로젝트' : '다음 프로젝트'}
           <span className="cnav__n tnum">
-            {order} / {String(cases.length).padStart(2, '0')}
+            {order} / {String(cards.length).padStart(2, '0')}
           </span>
         </span>
         <span className="cnav__t">
@@ -36,16 +36,16 @@ function NavCard({ project, dir, order }) {
 }
 
 export default function CaseNav({ slug }) {
-  const i = cases.findIndex((c) => c.slug === slug)
-  if (i < 0 || cases.length < 2) return null
-  const n = cases.length
+  const i = cards.findIndex((c) => c.slug === slug)
+  if (i < 0 || cards.length < 2) return null
+  const n = cards.length
   const prevIndex = (i - 1 + n) % n
   const nextIndex = (i + 1) % n
   const two = (k) => String(k + 1).padStart(2, '0')
   return (
     <nav className="cnav" aria-label="이전, 다음 프로젝트">
-      <NavCard project={cases[prevIndex]} dir="prev" order={two(prevIndex)} />
-      <NavCard project={cases[nextIndex]} dir="next" order={two(nextIndex)} />
+      <NavCard project={cards[prevIndex]} dir="prev" order={two(prevIndex)} />
+      <NavCard project={cards[nextIndex]} dir="next" order={two(nextIndex)} />
     </nav>
   )
 }
