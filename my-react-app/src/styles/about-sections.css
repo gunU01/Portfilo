@@ -47,7 +47,7 @@
   content: '';
   display: block;
   height: 1px;
-  background: var(--ink);
+  background: var(--line);
   margin-bottom: 36px;
 }
 .ab__h {

@@ -2,10 +2,8 @@
 /* 도식: 숫자를 막대로 보여 주는 묶음 */
 .chart {
   margin: 0;
-  padding: 22px 24px 16px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  padding: 16px 0 0;
+  border-top: 1px solid var(--line);
 }
 .chart__groups {
   display: grid;
@@ -47,12 +45,8 @@
 
 /* 펼침: 긴 표를 접어 두는 토글 */
 .tg {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-.tg[open] {
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .tg summary {
   list-style: none;
@@ -61,7 +55,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 18px;
+  padding: 14px 4px;
   font-weight: 700;
   font-size: 15px;
   line-height: 1.45;
@@ -82,16 +76,16 @@
   rotate: 90deg;
 }
 .tg__body {
-  padding: 0 14px 14px;
+  padding: 0 0 14px;
 }
 .tg__body .tablewrap {
-  border: 0;
+  border-bottom: 0;
 }
 
 /* 좁은 화면: 숫자 카드와 막대를 촘촘하게 */
 @media (max-width: 680px) {
   .stat {
-    padding: 14px;
+    padding-top: 10px;
   }
   .stat__v {
     font-size: 1.35rem;
@@ -103,7 +97,7 @@
     font-size: 12px;
   }
   .chart {
-    padding: 16px 16px 12px;
+    padding-top: 14px;
   }
   .chart__groups {
     gap: 20px;
@@ -131,7 +125,7 @@
     gap: 8px;
   }
   .stats--2 .stat {
-    padding: 12px;
+    padding-top: 10px;
     gap: 3px;
   }
   .stats--2 .stat__v {
@@ -157,17 +151,14 @@
 .readout {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 14px;
+  gap: 32px;
 }
 .readout__col {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 18px 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
 }
 .readout__col--silent {
-  border-style: dashed;
-  background: transparent;
+  border-top-style: dashed;
 }
 .readout__h {
   margin: 0 0 12px;
@@ -219,9 +210,6 @@
   .readout {
     grid-template-columns: minmax(0, 1fr);
   }
-  .readout__col {
-    padding: 16px;
-  }
   .readout__v {
     font-size: 1.3rem;
   }
@@ -235,14 +223,12 @@
 .goals {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  align-items: stretch; /* 항목 수가 달라도 세 상자의 높이를 같게 */
+  gap: 32px;
+  align-items: start;
 }
 .goals__col {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 16px 16px 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
 }
 .goals__h {
   margin: 0 0 8px;

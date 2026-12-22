@@ -1,6 +1,6 @@
 /* ---------- 케이스 맨 아래: 다음 프로젝트 ---------- */
-/* 이전과 다음, 두 장의 카드. 흰 바탕에 얇은 선, 포인트 색은 글자와 화살표에만(색은 각 카드가 가리키는 프로젝트의 색).
-   호버하면 프로젝트 카드처럼 살짝 눌리며 안쪽이 파입니다. */
+/* 이전과 다음, 두 칸. 위쪽의 얇은 선, 포인트 색은 글자와 화살표에만(색은 각 카드가 가리키는 프로젝트의 색).
+   호버하면 옅은 바탕이 깔립니다. */
 .cnav {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -13,9 +13,9 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 18px;
-  padding: 24px 24px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
+  padding: 24px 8px;
+  border: 0;
+  border-top: 1px solid var(--line);
   background: var(--bg);
   color: var(--ink);
   text-decoration: none;
@@ -91,14 +91,8 @@
 }
 @media (hover: hover) {
   .cnav__a:hover {
-    scale: 0.99;
     border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
     background: var(--surface);
-    box-shadow: inset 3px 3px 9px rgb(20 24 48 / 0.07), inset -3px -3px 9px rgb(255 255 255 / 0.9);
-  }
-  .cnav__a:active {
-    scale: 0.975;
-    box-shadow: inset 5px 5px 13px rgb(20 24 48 / 0.12), inset -4px -4px 11px rgb(255 255 255 / 1);
   }
   .cnav__a:hover .cnav__go {
     border-color: var(--accent);
@@ -124,8 +118,7 @@
   }
   .cnav__a {
     gap: 14px;
-    padding: 20px 18px;
-    border-radius: 16px;
+    padding: 20px 4px;
   }
   .cnav__go {
     width: 44px;

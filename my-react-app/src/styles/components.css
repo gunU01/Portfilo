@@ -251,7 +251,7 @@ h4 {
 }
 /* 가로가 긴 배너에서는 정사각형 그림이 잘리므로 높이를 키우고, 눈과 귀 아랫부분이 보이는 위치로 맞춥니다 */
 .cover--banner.cover--image {
-  height: clamp(300px, 52vw, 520px);
+  height: clamp(260px, 34vw, 380px);
 }
 .cover--banner.cover--image img {
   object-position: 50% 64%;

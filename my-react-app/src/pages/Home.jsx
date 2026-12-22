@@ -2,6 +2,8 @@ import { Fragment } from 'react'
 import Arrow from '../components/Arrow.jsx'
 import { profile } from '../data/profile.js'
 import Spec from '../components/Spec.jsx'
+import { cards } from '../data/cards.js'
+import { caseHref } from '../lib/routes.js'
 import { useReveal } from '../lib/useReveal.js'
 import { usePointerVars } from '../lib/usePointerVars.js'
 import { usePinScroll } from '../lib/usePinScroll.js'
@@ -67,17 +69,16 @@ function Overview() {
         <h2 className="ov__t" id="ov-title">
           OVERVIEW
         </h2>
+        <p className="ov__lead">{profile.site.pages.project}</p>
         <div className="ov__cards">
-          <a className="ov__card ink reveal" href="#/project">
-            <span className="ov__n tnum">01</span>
-            <h3>Project</h3>
-            <p>{profile.site.pages.project}</p>
-            <span className="ov__go">
-              프로젝트 보기 <Arrow />
-            </span>
-          </a>
+          {cards.map((c) => (
+            <a className="ov__card ink reveal" href={caseHref(c.slug)} key={c.slug}>
+              <h3>{c.title}</h3>
+              <p>{c.subtitle}</p>
+              <span className="ov__go tnum">{c.period}</span>
+            </a>
+          ))}
           <a className="ov__card ink reveal" href="#/about">
-            <span className="ov__n tnum">02</span>
             <h3>About</h3>
             <p>{profile.site.pages.about}</p>
             <span className="ov__go">

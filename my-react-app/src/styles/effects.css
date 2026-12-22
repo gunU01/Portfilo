@@ -29,8 +29,8 @@ main:has(> .page-wait) ~ .footer {
   left: 0;
   right: 0;
   z-index: 60;
-  height: 3px;
-  background: linear-gradient(90deg, #3b82f6, #14b8a6 55%, #8b5cf6);
+  height: 2px;
+  background: var(--accent);
   transform-origin: 0 50%;
   transform: scaleX(var(--scroll, 0));
   pointer-events: none;
@@ -138,7 +138,7 @@ main:has(> .page-wait) ~ .footer {
 /* 아직 안 온 항목은 흐린 회색으로. 투명도를 낮추지 않고 색을 바꿔서 글자 대비(4.5 이상)를 지킵니다 */
 .tl--live .tl__item:not(.is-passed) .tl__when,
 .tl--live .tl__item:not(.is-passed) .tl__text {
-  color: var(--faint);
+  color: var(--muted);
 }
 .tl--live .tl__item.is-passed::before {
   background: var(--accent);

@@ -47,23 +47,13 @@
      걸을 때는 물감이 어느 정도 걷힌 뒤에, 들어올 때는 반쯤 퍼진 뒤에 바뀌어 파란 바탕 위에서 글자가 흐려지지 않습니다. */
   .btn--solid,
   .btn--desk,
-  .nav__desk,
-  .ov__card,
-  .ov__card h3,
-  .ov__card p,
-  .ov__card .ov__n,
-  .ov__card .ov__go {
+  .nav__desk {
     --paint: var(--accent);
     transition: color 0.3s ease 0.3s, border-color 0.3s ease 0.25s, transform 0.2s, translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .btn--solid:hover,
   .btn--desk:hover,
-  .nav__desk:hover,
-  .ov__card:hover,
-  .ov__card:hover h3,
-  .ov__card:hover p,
-  .ov__card:hover .ov__n,
-  .ov__card:hover .ov__go {
+  .nav__desk:hover {
     transition: color 0.3s ease 0.22s, border-color 0.3s ease 0.15s, transform 0.2s, translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 }

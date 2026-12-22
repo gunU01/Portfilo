@@ -26,8 +26,6 @@
 /* 섹션 안의 소제목: 한 섹션에 안이 둘 이상일 때 나눠 보여 줍니다 */
 .csec__sub {
   margin: 36px 0 12px;
-  padding-left: 12px;
-  border-left: 4px solid var(--accent);
   font-size: 1.15rem;
   letter-spacing: -0.02em;
   line-height: 1.3;

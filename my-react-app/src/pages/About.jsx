@@ -52,7 +52,10 @@ export default function About() {
           {about.timeline.map((t) => (
             <li className="tl__item reveal" key={t.when}>
               <span className="tl__when tnum">{t.when}</span>
-              <p className="tl__text">{t.text}</p>
+              <p className="tl__text">
+                <b className="tl__title">{t.text.split('\n')[0]}</b>
+                {t.text.slice(t.text.split('\n')[0].length)}
+              </p>
             </li>
           ))}
         </ol>

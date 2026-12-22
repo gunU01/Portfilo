@@ -54,14 +54,15 @@
 }
 
 .callout {
-  padding: 18px 22px;
-  border-radius: var(--radius);
-  background: var(--sunken);
-  border: 1px solid var(--line);
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .callout--key {
+  padding: 18px 22px;
+  border: 0;
+  border-radius: var(--radius);
   background: var(--accent-soft);
-  border-color: transparent;
 }
 .footnote {
   margin-top: -4px;
@@ -88,10 +89,8 @@
 
 /* 체크리스트: 해야 할 일을 체크 표시가 붙은 항목으로 */
 .cklist {
-  padding: 22px 22px 20px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
 .cklist__t {
   font-size: 13px;
@@ -140,10 +139,7 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 9px 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--bg);
+  padding: 4px 0;
   font-size: 14.5px;
   font-weight: 600;
   line-height: 1.4;
@@ -185,14 +181,13 @@
 }
 @media (max-width: 680px) {
   .cklist {
-    padding: 18px 14px 16px;
+    padding-top: 14px;
   }
   .cklist__items--grid {
     gap: 6px;
   }
   .cklist__items li {
     gap: 8px;
-    padding: 8px 10px;
     font-size: 13.5px;
   }
 }

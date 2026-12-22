@@ -139,11 +139,11 @@
     padding-bottom: 36px;
   }
   .dec summary {
-    padding: 14px 16px;
+    padding: 14px 0;
     gap: 10px;
   }
   .dec__body {
-    margin: 0 16px 16px;
+    margin: 0 0 16px;
   }
   .dec__body > div {
     grid-template-columns: minmax(0, 1fr);
